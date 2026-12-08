@@ -37,6 +37,7 @@ Next phase: **Phase B — Electron Main Process Backend, PostgreSQL 18, Encrypti
 - **Training Plans**: Include `trainingType`, `scheduleDay`, `scheduleTime`, optional `coachName`, and `priceDzd`.
 - **Scan Overlay**: RFID tag scan opens a dedicated overlay card/window (`?view=overlay` in Electron, floating overlay in browser) that auto-closes after 10 seconds and has a manual `Fermer` button.
 - **Hardware Status**: Physical USB RFID reader, barcode scanner, and Logitech webcam are **untested on real hardware** in Phase A and verified via the built-in Simulator.
+- **Git / GitHub Rule**: Never override `user.name`/`user.email` or user commit messages, and never interact with GitHub (`git push`/`git fetch`/`remote` commands); the user handles all GitHub interactions directly.
 
 ## Known Bugs
 - None observed in Phase A UI/mock tests.
