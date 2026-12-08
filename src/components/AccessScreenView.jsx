@@ -3,6 +3,7 @@ import { CheckCircle2, Monitor, Radio, ShieldAlert, XCircle } from 'lucide-react
 import { rfidAdapter } from '../services/hardwareAdapters.js';
 import { getTranslation } from '../i18n/index.js';
 import { formatDateTimeFR } from '../utils/format.js';
+import appLogo from '../assets/app_logo.jpg';
 
 export default function AccessScreenView({
   api,
@@ -34,15 +35,18 @@ export default function AccessScreenView({
   return (
     <div className={standalone ? 'access-fullscreen' : 'stack'}>
       <div className="row" style={{ justifyContent: 'space-between' }}>
-        <div>
-          <h2 style={{ margin: 0, fontSize: standalone ? 24 : 18 }}>
-            Contrôle d'Accès en Temps Réel
-          </h2>
-          <div style={{ fontSize: 13, color: '#94a3b8' }}>
-            Heure système : {now.toLocaleTimeString('fr-FR')} •{' '}
-            {shiftStatus?.slot
-              ? `Créneau actif : ${shiftStatus.slot.label} (${shiftStatus.slot.startTime} - ${shiftStatus.slot.endTime})`
-              : 'Mode Administrateur / Supervision'}
+        <div className="row">
+          <img src={appLogo} alt="ORVEN GYM" className="app-logo" />
+          <div>
+            <h2 style={{ margin: 0, fontSize: standalone ? 24 : 18 }}>
+              Contrôle d'Accès en Temps Réel
+            </h2>
+            <div style={{ fontSize: 13, color: '#94a3b8' }}>
+              Heure système : {now.toLocaleTimeString('fr-FR')} •{' '}
+              {shiftStatus?.slot
+                ? `Créneau actif : ${shiftStatus.slot.label} (${shiftStatus.slot.startTime} - ${shiftStatus.slot.endTime})`
+                : 'Mode Administrateur / Supervision'}
+            </div>
           </div>
         </div>
 

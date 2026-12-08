@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, screen, session } = require('electron');
+const { app, BrowserWindow, ipcMain, nativeImage, screen, session } = require('electron');
 const path = require('path');
 
 let mainWindow = null;
@@ -7,6 +7,12 @@ let overlayWindow = null;
 let overlayTimer = null;
 
 const isDev = !app.isPackaged && process.env.NODE_ENV !== 'production';
+
+function getAppIcon() {
+  const iconPath = path.join(__dirname, '..', 'src', 'assets', 'app_logo.jpg');
+  const img = nativeImage.createFromPath(iconPath);
+  return img.isEmpty() ? undefined : img;
+}
 
 function getAppUrl(query = '') {
   if (isDev) {
@@ -23,6 +29,7 @@ function createMainWindow() {
     minWidth: 1100,
     minHeight: 720,
     title: "ORVEN GYM — Gestion & Contrôle d'Accès",
+    icon: getAppIcon(),
     backgroundColor: '#0f172a',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -56,6 +63,7 @@ function openAccessWindow() {
     height: 760,
     fullscreen: displays.length > 1,
     title: "ORVEN GYM — Écran d'Accès",
+    icon: getAppIcon(),
     backgroundColor: '#090d16',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -95,6 +103,7 @@ function showScanOverlay(payload) {
       alwaysOnTop: true,
       skipTaskbar: true,
       focusable: true,
+      icon: getAppIcon(),
       backgroundColor: '#0f172a',
       webPreferences: {
         preload: path.join(__dirname, 'preload.js'),

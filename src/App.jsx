@@ -3,7 +3,6 @@ import {
   BarChart3,
   CalendarClock,
   Cpu,
-  Dumbbell,
   LogOut,
   Package,
   Radio,
@@ -14,6 +13,7 @@ import {
   Tag,
   Users
 } from 'lucide-react';
+import appLogo from './assets/app_logo.jpg';
 import { api as defaultApi } from './services/mockBackend.js';
 import {
   attachBrowserScannerListener,
@@ -215,7 +215,7 @@ export default function App({ api = defaultApi }) {
       <aside className="sidebar">
         <div className="brand-box">
           <div className="brand-title">
-            <Dumbbell size={20} color="#3b82f6" />
+            <img src={appLogo} alt="ORVEN GYM" className="app-logo" />
             <span>{t('appTitle')}</span>
           </div>
           <div className="brand-sub">{t('roles.' + currentUser.role)}</div>

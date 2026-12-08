@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Clock, Lock, LogIn, ShieldAlert, UserCheck } from 'lucide-react';
+import { Clock, Lock, LogIn, ShieldAlert } from 'lucide-react';
 import { getTranslation } from '../i18n/index.js';
+import appLogo from '../assets/app_logo.jpg';
 
 export default function LoginView({
   api,
@@ -44,10 +45,12 @@ export default function LoginView({
       <div className="login-card stack">
         <div>
           <div className="brand-title">
-            <UserCheck size={22} color="#3b82f6" />
-            <span>{t('appTitle')}</span>
+            <img src={appLogo} alt="ORVEN GYM" className="app-logo app-logo-lg" />
+            <div>
+              <div>{t('appTitle')}</div>
+              <div className="brand-sub">{t('appSubtitle')}</div>
+            </div>
           </div>
-          <div className="brand-sub">{t('appSubtitle')}</div>
         </div>
 
         {logoutNotice && (

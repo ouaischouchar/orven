@@ -81,6 +81,21 @@ textarea {
   margin-top: 2px;
 }
 
+.app-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.app-logo-lg {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+}
+
 .nav-btn {
   display: flex;
   align-items: center;
