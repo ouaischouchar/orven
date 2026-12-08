@@ -10,6 +10,28 @@
 
 ## 1. Frontend Requirements (UI / Renderer)
 
+<!--
+  PAGES & COMPONENTS IMPLEMENTATION MAP (Phase A)
+  Entry & Router: src/main.jsx -> src/App.jsx
+  Windows (?view=):
+    - Main Staff App (?view=main / default): src/App.jsx (Sidebar + Topbar + activeTab router)
+    - Dedicated 2nd-Monitor Access Screen (?view=access): AccessScreenView (src/components/AccessScreenView.jsx)
+    - 10s Scan Popup Overlay Window (?view=overlay): ScanOverlayCard (src/components/ScanOverlayCard.jsx)
+  Pages & Components:
+    1. Connexion (!currentUser) -> LoginView (src/components/LoginView.jsx)
+    2. Membres (tab: "members") -> MembersView (src/components/MembersView.jsx)
+    3. Écran d'Accès (tab: "access" or ?view=access) -> AccessScreenView (src/components/AccessScreenView.jsx)
+    4. Overlay Scan 10s (floating in App.jsx or ?view=overlay) -> ScanOverlayCard (src/components/ScanOverlayCard.jsx)
+    5. Ventes & Caisse (tab: "pos") -> PosAndProductsView mode="pos" (src/components/PosAndProductsView.jsx)
+    6. Produits & Stock (tab: "products", Admin) -> PosAndProductsView mode="products" (src/components/PosAndProductsView.jsx)
+    7. Formules, Offres & Entraînement (tab: "plans", Admin) -> PlansAndScheduleView mode="plans" (src/components/PlansAndScheduleView.jsx)
+    8. Planning & Créneaux (tab: "schedule", Admin) -> PlansAndScheduleView mode="schedule" (src/components/PlansAndScheduleView.jsx)
+    9. Tableau Financier (tab: "dashboard", Admin) -> DashboardAndExpensesView mode="dashboard" (src/components/DashboardAndExpensesView.jsx)
+   10. Dépenses (tab: "expenses", Admin) -> DashboardAndExpensesView mode="expenses" (src/components/DashboardAndExpensesView.jsx)
+   11. Matériel & Simulateur (tab: "hardware") -> HardwareAndAdminView mode="hardware" (src/components/HardwareAndAdminView.jsx)
+   12. Comptes, Audit & Sauvegardes (tab: "admin", Admin) -> HardwareAndAdminView mode="admin" (src/components/HardwareAndAdminView.jsx)
+-->
+
 ### 1.1 Global Architecture & Offline Assets
 - Pure JavaScript (`.js` / `.jsx`) with React 18/19 and Vite.
 - Bundled local CSS & local fonts/icons (`lucide-react`, no external URLs, strict offline CSP).
@@ -80,6 +102,24 @@
 - **Device Setup Screen**: Identify and test USB RFID reader and USB Barcode scanner separately, plus Webcam test and **Hardware Simulator** controls (simulate RFID scan by tag/member, simulate barcode scan, simulate camera snapshot, simulate clock rollback / shift end).
 - **Staff Accounts & Audit Log (Admin)**: Reset passwords/unlock accounts, view immutable audit trail.
 - **Backup & Restore UI (Admin)**: Choose backup directory/USB drive, configure daily automatic backup time, run manual backup, restore from backup + Admin Recovery Key modal.
+
+### 1.9 Pages & Components Map (Where Each Page Lives)
+All pages are routed inside `src/App.jsx` (bootstrapped by `src/main.jsx`, styled by `src/styles/app.css`). Multi-window Electron entry points live in `electron/main.js` and `electron/preload.js`.
+
+| Page / Window | Route / Tab / Condition | File Location | Components, Icons & Services Used |
+|---|---|---|---|
+| **Connexion** | `!currentUser` | `src/components/LoginView.jsx` | `LoginView`, `lucide-react` (`Clock`, `Lock`, `LogIn`, `ShieldAlert`, `UserCheck`), `getTranslation`, `api.login`, `api.setSimulatedTime` |
+| **Membres** | `activeTab === 'members'` | `src/components/MembersView.jsx` | `MembersView` (Directory table, Profile card, Renewal box, Lost Tag box, Training Plan assignment, Registration Modal with Webcam + RFID check), `lucide-react` (`Camera`, `CreditCard`, `Dumbbell`, `Plus`, `RefreshCw`, `RotateCcw`, `Search`, `Unlink`, `UserPlus`), `cameraAdapter`, `rfidAdapter`, `formatDZD`, `formatDateFR`, `makeSvgAvatar` |
+| **Écran d'Accès** | `activeTab === 'access'` or `?view=access` | `src/components/AccessScreenView.jsx` | `AccessScreenView` (GREEN/RED hero card, Quick Simulator bar, Access Logs table), `lucide-react` (`CheckCircle2`, `Monitor`, `Radio`, `ShieldAlert`, `XCircle`), `rfidAdapter`, `formatDateTimeFR` |
+| **Overlay Scan 10s** | Floating in `src/App.jsx` or `?view=overlay` | `src/components/ScanOverlayCard.jsx` | `ScanOverlayCard` (10s auto-close countdown bar + manual `Fermer` button, GREEN/RED card), `lucide-react` (`CheckCircle2`, `ShieldAlert`, `X`, `XCircle`), `getTranslation` |
+| **Ventes & Caisse (POS)** | `activeTab === 'pos'` | `src/components/PosAndProductsView.jsx` (`mode="pos"`) | `PosAndProductsView` (Product menu, Barcode input/simulator, Cart panel, Member link selector, Sales History table, Void Sale modal), `lucide-react` (`Barcode`, `Plus`, `ShoppingCart`, `Trash2`, `Undo2`), `barcodeAdapter`, `formatDZD`, `formatDateTimeFR` |
+| **Produits & Stock** | `activeTab === 'products'` (Admin) | `src/components/PosAndProductsView.jsx` (`mode="products"`) | `PosAndProductsView` (Add/Edit product + barcode form, Products Catalog table), `formatDZD` |
+| **Formules, Offres & Entraînement** | `activeTab === 'plans'` (Admin) | `src/components/PlansAndScheduleView.jsx` (`mode="plans"`) | `PlansAndScheduleView` (Plans CRUD/Archive, Offers CRUD/Toggle, Training Plans CRUD with day/time/type), `lucide-react` (`Dumbbell`, `Plus`, `Tag`), `formatDZD` |
+| **Planning & Créneaux** | `activeTab === 'schedule'` (Admin) | `src/components/PlansAndScheduleView.jsx` (`mode="schedule"`) | `PlansAndScheduleView` (Strict shift toggle, Add slot form, Weekly Schedule table with `+10 min` auto-logout badge), `lucide-react` (`CalendarClock`, `Plus`, `Trash2`), `DAYS_FR`, `minutesToTime`, `timeToMinutes` |
+| **Tableau Financier** | `activeTab === 'dashboard'` (Admin) | `src/components/DashboardAndExpensesView.jsx` (`mode="dashboard"`) | `DashboardAndExpensesView` (Day/Month/Custom date filters, CSV Export, 3 KPI cards, Best Sellers, Low Stock, Expiring 7j widgets), `lucide-react` (`Download`, `TrendingDown`, `TrendingUp`), `exportRowsToCsv`, `formatDZD` |
+| **Dépenses** | `activeTab === 'expenses'` (Admin) | `src/components/DashboardAndExpensesView.jsx` (`mode="expenses"`) | `DashboardAndExpensesView` (Add expense form, Expenses journal table with void), `lucide-react` (`Plus`, `Undo2`), `formatDZD`, `formatDateFR` |
+| **Matériel & Simulateur** | `activeTab === 'hardware'` | `src/components/HardwareAndAdminView.jsx` (`mode="hardware"`) | `HardwareAndAdminView` (USB RFID/Barcode/Webcam setup cards + Hardware & Shift/Clock simulator), `lucide-react` (`Barcode`, `Camera`, `Clock`, `Cpu`, `Radio`, `RotateCcw`), `rfidAdapter`, `barcodeAdapter` |
+| **Comptes, Audit & Sauvegardes** | `activeTab === 'admin'` (Admin) | `src/components/HardwareAndAdminView.jsx` (`mode="admin"`) | `HardwareAndAdminView` (3 Staff accounts table + password/unlock, Backup folder/time + Recovery Key + Restore table, Audit Log table), `lucide-react` (`HardDriveDownload`, `KeyRound`, `ShieldCheck`, `Unlock`), `formatDateTimeFR` |
 
 ---
 
