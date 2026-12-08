@@ -1,0 +1,64 @@
+{
+  "appTitle": "ORVEN GYM",
+  "appSubtitle": "Gestion & Contrôle d'Accès Hors Ligne",
+  "nav": {
+    "members": "Membres",
+    "access": "Écran d'Accès",
+    "pos": "Ventes & Caisse",
+    "plans": "Formules & Offres",
+    "schedule": "Planning & Créneaux",
+    "products": "Produits & Stock",
+    "expenses": "Dépenses",
+    "dashboard": "Tableau Financier",
+    "hardware": "Matériel & Simulateur",
+    "admin": "Comptes, Audit & Sauvegardes"
+  },
+  "roles": {
+    "admin": "Administrateur",
+    "men_manager": "Responsable Hommes",
+    "women_manager": "Responsable Femmes"
+  },
+  "gender": {
+    "male": "Homme",
+    "female": "Femme",
+    "shared": "Commun"
+  },
+  "auth": {
+    "loginTitle": "Connexion Personnel",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "logout": "Déconnexion",
+    "locked": "Compte verrouillé suite à plusieurs échecs. Réessayez dans {{minutes}} min.",
+    "invalid": "Identifiants invalides.",
+    "outsideShift": "Hors créneau horaire autorisé pour cette section.",
+    "shiftAutoLoggedOut": "Fin de créneau (+10 min) : déconnexion automatique effectuée.",
+    "shiftStatus": "Créneau {{section}} ({{start}} - {{end}}) • Déconnexion auto à {{logoutAt}}"
+  },
+  "clock": {
+    "warning": "Alerte horloge : l'heure du PC est antérieure au dernier événement enregistré ({{lastTime}}). Vérifiez l'heure Windows."
+  },
+  "overlay": {
+    "close": "Fermer",
+    "autoClose": "Fermeture automatique dans {{seconds}} s",
+    "granted": "ACCÈS AUTORISÉ",
+    "denied": "ACCÈS REFUSÉ",
+    "daysLeft": "{{days}} jours restants",
+    "reasons": {
+      "expired": "Abonnement expiré",
+      "unknown_tag": "Badge RFID inconnu",
+      "wrong_section": "Mauvaise section / hors créneau"
+    }
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "search": "Rechercher",
+    "add": "Ajouter",
+    "edit": "Modifier",
+    "archive": "Archiver",
+    "void": "Annuler (Avoir)",
+    "exportCsv": "Exporter CSV",
+    "dzd": "DZD"
+  }
+}

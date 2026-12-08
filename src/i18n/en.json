@@ -1,0 +1,16 @@
+{
+  "appTitle": "ORVEN GYM",
+  "appSubtitle": "Offline Gym Management & Access Control",
+  "nav": {
+    "members": "Members",
+    "access": "Access Screen",
+    "pos": "POS & Sales",
+    "plans": "Plans & Offers",
+    "schedule": "Schedule & Shifts",
+    "products": "Products & Stock",
+    "expenses": "Expenses",
+    "dashboard": "Financial Dashboard",
+    "hardware": "Hardware & Simulator",
+    "admin": "Accounts, Audit & Backups"
+  }
+}
